@@ -1,0 +1,39 @@
+.success-page {
+    background: #f5f6f8;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+}
+
+.success-box {
+    background: #fff;
+    padding: 40px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.success-box h1 {
+    color: green;
+    margin-bottom: 10px;
+}
+
+.success-box p {
+    margin-bottom: 20px;
+    color: #555;
+}
+
+.success-box button {
+    padding: 12px 25px;
+    background: #ff3f6c;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.success-box button:hover {
+    background: #e7335e;
+}

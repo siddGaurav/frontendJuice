@@ -1,0 +1,50 @@
+.create-category-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #f4f6f8;
+}
+
+.create-category-form {
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    width: 350px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.create-category-form h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.create-category-form input,
+.create-category-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    outline: none;
+}
+
+.create-category-form textarea {
+    resize: none;
+    height: 80px;
+}
+
+.create-category-form button {
+    width: 100%;
+    padding: 10px;
+    background: #ff6b00;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.create-category-form button:hover {
+    background: #e65c00;
+}

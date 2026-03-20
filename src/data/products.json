@@ -1,0 +1,150 @@
+[
+  {
+    "id": 1,
+    "name": "Fresh Mango Juice",
+    "price": 4.99,
+    "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=500",
+    "description": "Sweet and tropical mango juice made from fresh, ripe mangoes. Rich in vitamin C and antioxidants.",
+    "benefits": "High in Vitamin C, boosts immunity, improves digestion, promotes healthy skin",
+    "category": "Tropical",
+    "sizes": [
+      { "size": "Small", "price": 3.99 },
+      { "size": "Medium", "price": 4.99 },
+      { "size": "Large", "price": 5.99 }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Fresh Orange Juice",
+    "price": 3.99,
+    "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=500",
+    "description": "100% pure orange juice freshly squeezed from premium oranges. Packed with vitamin C and natural sweetness.",
+    "benefits": "Rich in Vitamin C, strengthens immune system, improves heart health, hydrates body",
+    "category": "Citrus",
+    "sizes": [
+      { "size": "Small", "price": 2.99 },
+      { "size": "Medium", "price": 3.99 },
+      { "size": "Large", "price": 4.99 }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Fresh Apple Juice",
+    "price": 3.49,
+    "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=500",
+    "description": "Crisp and refreshing apple juice made from fresh red apples. Naturally sweet with no added sugar.",
+    "benefits": "Rich in antioxidants, supports heart health, aids digestion, boosts energy",
+    "category": "Classic",
+    "sizes": [
+      { "size": "Small", "price": 2.49 },
+      { "size": "Medium", "price": 3.49 },
+      { "size": "Large", "price": 4.49 }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Fresh Watermelon Juice",
+    "price": 4.49,
+    "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=500",
+    "description": "Cooling and hydrating watermelon juice perfect for hot days. Made from fresh, juicy watermelons.",
+    "benefits": "Highly hydrating, rich in lycopene, supports kidney health, natural electrolyte",
+    "category": "Summer",
+    "sizes": [
+      { "size": "Small", "price": 3.49 },
+      { "size": "Medium", "price": 4.49 },
+      { "size": "Large", "price": 5.49 }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Fresh Pineapple Juice",
+    "price": 4.99,
+    "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=500",
+    "description": "Tropical pineapple juice with a perfect balance of sweet and tangy flavors. Bursting with tropical goodness.",
+    "benefits": "Contains bromelain enzyme, aids digestion, rich in Vitamin C, anti-inflammatory",
+    "category": "Tropical",
+    "sizes": [
+      { "size": "Small", "price": 3.99 },
+      { "size": "Medium", "price": 4.99 },
+      { "size": "Large", "price": 5.99 }
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Mixed Fruit Juice",
+    "price": 5.49,
+    "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=500",
+    "description": "A delightful blend of mango, orange, apple, and pineapple. The perfect combination of flavors and nutrients.",
+    "benefits": "Multiple vitamins and minerals, balanced nutrition, boosts energy, supports overall health",
+    "category": "Mixed",
+    "sizes": [
+      { "size": "Small", "price": 4.49 },
+      { "size": "Medium", "price": 5.49 },
+      { "size": "Large", "price": 6.49 }
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Fresh Strawberry Juice",
+    "price": 5.99,
+    "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=500",
+    "description": "Sweet and tangy strawberry juice made from fresh, ripe strawberries. A burst of berry goodness.",
+    "benefits": "High in Vitamin C, rich in antioxidants, supports skin health, boosts immunity",
+    "category": "Berry",
+    "sizes": [
+      { "size": "Small", "price": 4.99 },
+      { "size": "Medium", "price": 5.99 },
+      { "size": "Large", "price": 6.99 }
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Fresh Grape Juice",
+    "price": 4.49,
+    "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=500",
+    "description": "Sweet and refreshing grape juice made from premium grapes. Rich in antioxidants and natural sugars.",
+    "benefits": "Rich in resveratrol, supports heart health, improves brain function, natural energy boost",
+    "category": "Classic",
+    "sizes": [
+      { "size": "Small", "price": 3.49 },
+      { "size": "Medium", "price": 4.49 },
+      { "size": "Large", "price": 5.49 }
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Fresh Pomegranate Juice",
+    "price": 6.99,
+    "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=500",
+    "description": "Premium pomegranate juice packed with antioxidants. Known for its health benefits and unique flavor.",
+    "benefits": "Super high in antioxidants, supports heart health, anti-inflammatory, boosts memory",
+    "category": "Premium",
+    "sizes": [
+      { "size": "Small", "price": 5.99 },
+      { "size": "Medium", "price": 6.99 },
+      { "size": "Large", "price": 7.99 }
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Fresh Carrot Juice",
+    "price": 3.99,
+    "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=500",
+    "description": "Nutritious carrot juice rich in beta-carotene. Great for eye health and overall wellness.",
+    "benefits": "High in Vitamin A, supports eye health, improves skin, boosts immunity",
+    "category": "Vegetable",
+    "sizes": [
+      { "size": "Small", "price": 2.99 },
+      { "size": "Medium", "price": 3.99 },
+      { "size": "Large", "price": 4.99 }
+    ]
+  }
+]
+
+
+
+
+
+
+
+
