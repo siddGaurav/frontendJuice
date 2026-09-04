@@ -125,6 +125,7 @@ useEffect(() => {
     const underline = e.currentTarget.querySelector('.nav-underline');
     if (underline) {
       anime({
+        
         targets: underline,
         width: '0%',
         duration: 300,
@@ -396,7 +397,9 @@ useEffect(() => {
 
       {/* Logo */}
       <Link to="/" className="navbar-logo" onClick={closeMobileMenu}>
-      <img src="/logo.png" alt="Fresh Juice Store" className="logoImg" />
+    <h1 className="juice-logo">
+  Juice<span>Look</span><b>.</b>
+</h1>
       </Link>
 
       {/* 🔥 Center Search */}

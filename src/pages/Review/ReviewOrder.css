@@ -1,50 +1,485 @@
+/* =====================================================
+   REVIEW ORDER PAGE
+===================================================== */
+
 .review-page {
-    background: #f5f6f8;
-    min-height: 100vh;
-    padding: 40px;
-    font-family: Arial, sans-serif;
+  min-height: calc(100vh - 80px);
+  padding: 55px 20px;
+
+  display: flex;
+  justify-content: center;
+
+  background:
+    radial-gradient(
+      circle at 10% 20%,
+      rgba(121, 184, 42, 0.10),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 90% 80%,
+      rgba(255, 177, 35, 0.08),
+      transparent 30%
+    ),
+    linear-gradient(
+      135deg,
+      #f5faef 0%,
+      #ffffff 50%,
+      #f3f8ed 100%
+    );
 }
+
+
+/* =====================================================
+   MAIN CONTAINER
+===================================================== */
 
 .review-container {
-    max-width: 900px;
-    margin: auto;
-    background: #fff;
-    padding: 30px;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  width: 100%;
+  max-width: 800px;
+
+  padding: 32px;
+
+  background: rgba(255, 255, 255, 0.95);
+
+  border: 1px solid #e5ecd9;
+
+  border-radius: 24px;
+
+  box-shadow:
+    0 20px 55px rgba(45, 80, 25, 0.10);
+
+  backdrop-filter: blur(12px);
 }
 
-.review-container h2 {
-    margin-bottom: 20px;
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.review-header {
+  text-align: center;
+  margin-bottom: 28px;
 }
 
-/* Items */
+.review-label {
+  display: inline-block;
+
+  padding: 6px 14px;
+
+  border-radius: 30px;
+
+  background: #eef7e4;
+
+  color: #659c35;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  letter-spacing: 2px;
+}
+
+.review-header h2 {
+  margin: 12px 0 6px;
+
+  color: #293a26;
+
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.review-header p {
+  margin: 0;
+
+  color: #7d8779;
+
+  font-size: 14px;
+}
+
+
+/* =====================================================
+   ITEMS
+===================================================== */
+
+.review-items {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+}
+
+
+/* =====================================================
+   ITEM CARD
+===================================================== */
+
 .review-item {
-    display: flex;
-    justify-content: space-between;
-    padding: 10px 0;
-    border-bottom: 1px solid #eee;
+  display: flex;
+  align-items: center;
+
+  gap: 15px;
+
+  min-height: 88px;
+
+  padding: 12px 15px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ffffff,
+      #f8fbf3
+    );
+
+  border: 1px solid #e6eddc;
+
+  border-radius: 16px;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
-/* Total */
-.review-container h3 {
-    margin-top: 20px;
-    font-size: 20px;
+.review-item:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 8px 22px
+    rgba(70, 110, 40, 0.09);
 }
 
-/* Button */
+
+/* =====================================================
+   PRODUCT IMAGE
+===================================================== */
+
+.review-image {
+  width: 62px;
+  height: 62px;
+
+  min-width: 62px;
+  min-height: 62px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  border-radius: 12px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #eef7df,
+      #dceec8
+    );
+
+  border: 1px solid #e1ebd3;
+
+  box-shadow:
+    0 5px 12px
+    rgba(70, 110, 40, 0.08);
+}
+
+
+/* ACTUAL IMAGE */
+
+.review-image img {
+  width: 100%;
+  height: 100%;
+
+  max-width: 100%;
+  max-height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+
+  border-radius: 11px;
+
+  transition:
+    transform 0.3s ease;
+}
+
+.review-item:hover .review-image img {
+  transform: scale(1.06);
+}
+
+
+/* NO IMAGE */
+
+.no-image {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+
+  font-size: 27px;
+}
+
+
+/* =====================================================
+   PRODUCT INFORMATION
+===================================================== */
+
+.review-product-info {
+  flex: 1;
+
+  min-width: 0;
+}
+
+.review-product-info h3 {
+  margin: 0 0 6px;
+
+  color: #2d3b2a;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.review-product-info p {
+  margin: 0;
+
+  color: #7d8779;
+
+  font-size: 13px;
+}
+
+
+/* =====================================================
+   ITEM TOTAL
+===================================================== */
+
+.review-item-total {
+  flex-shrink: 0;
+
+  color: #4f8d32;
+
+  font-size: 16px;
+
+  font-weight: 800;
+
+  white-space: nowrap;
+}
+
+
+/* =====================================================
+   TOTAL
+===================================================== */
+
+.review-total {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  margin-top: 24px;
+  padding: 18px 5px;
+
+  border-top: 1px solid #e2e9da;
+}
+
+.review-total span {
+  color: #687365;
+
+  font-size: 15px;
+
+  font-weight: 600;
+}
+
+.review-total strong {
+  color: #293b26;
+
+  font-size: 25px;
+
+  font-weight: 800;
+}
+
+
+/* =====================================================
+   CONFIRM BUTTON
+===================================================== */
+
 .confirm-btn {
-    width: 100%;
-    padding: 14px;
-    background: #ff3f6c;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    font-size: 16px;
-    margin-top: 20px;
-    cursor: pointer;
+  width: 100%;
+  height: 54px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  border: none;
+  border-radius: 28px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #82c348 0%,
+      #4f9335 100%
+    );
+
+  color: #ffffff;
+
+  font-size: 15px;
+
+  font-weight: 800;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 9px 24px
+    rgba(79, 147, 53, 0.25);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.confirm-btn span {
+  font-size: 20px;
+
+  transition:
+    transform 0.25s ease;
 }
 
 .confirm-btn:hover {
-    background: #e7335e;
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 14px 30px
+    rgba(79, 147, 53, 0.34);
+}
+
+.confirm-btn:hover span {
+  transform: translateX(5px);
+}
+
+.confirm-btn:active {
+  transform: scale(0.98);
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+
+  .review-page {
+    min-height: calc(100vh - 60px);
+
+    padding: 25px 10px;
+  }
+
+  .review-container {
+    padding: 22px 13px;
+
+    border-radius: 19px;
+  }
+
+  .review-header {
+    margin-bottom: 22px;
+  }
+
+  .review-header h2 {
+    font-size: 24px;
+  }
+
+  .review-header p {
+    font-size: 12px;
+  }
+
+  .review-item {
+    gap: 11px;
+
+    min-height: 72px;
+
+    padding: 9px 10px;
+
+    border-radius: 13px;
+  }
+
+  .review-image {
+    width: 52px;
+    height: 52px;
+
+    min-width: 52px;
+    min-height: 52px;
+
+    border-radius: 10px;
+  }
+
+  .review-image img {
+    border-radius: 9px;
+  }
+
+  .review-product-info h3 {
+    font-size: 13px;
+
+    margin-bottom: 4px;
+  }
+
+  .review-product-info p {
+    font-size: 11px;
+  }
+
+  .review-item-total {
+    font-size: 13px;
+  }
+
+  .review-total {
+    margin-top: 18px;
+    padding: 15px 3px;
+  }
+
+  .review-total span {
+    font-size: 13px;
+  }
+
+  .review-total strong {
+    font-size: 21px;
+  }
+
+  .confirm-btn {
+    height: 49px;
+
+    font-size: 14px;
+  }
+}
+
+
+/* =====================================================
+   VERY SMALL SCREEN
+===================================================== */
+
+@media (max-width: 380px) {
+
+  .review-image {
+    width: 46px;
+    height: 46px;
+
+    min-width: 46px;
+    min-height: 46px;
+  }
+
+  .review-item {
+    gap: 8px;
+  }
+
+  .review-product-info h3 {
+    font-size: 12px;
+  }
+
+  .review-item-total {
+    font-size: 12px;
+  }
 }

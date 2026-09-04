@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { FaFacebookF, FaInstagram, FaTwitter, FaYoutube, FaPinterestP } from "react-icons/fa";
+
 import anime from 'animejs';
 import './Footer.css';
 
@@ -169,7 +171,7 @@ const Footer = () => {
                 </li>
                 <li>
                   <span className="contact-icon">📞</span>
-                  <span>+1 (555) 123-4567</span>
+                  <span>+91 789-518-1307</span>
                 </li>
                 <li>
                   <span className="contact-icon">✉️</span>

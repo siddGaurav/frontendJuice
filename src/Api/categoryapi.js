@@ -1,7 +1,11 @@
 export async function CreateCategoryApi(categoryData) {
+
+
+
+     const Dburl = process.env.REACT_APP_DBURL;
     {
         try {
-            const response = await fetch('http://localhost:8081/api/v1/category', {
+            const response = await fetch(`${Dburl}category`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/x-www-form-urlencoded",

@@ -30,10 +30,10 @@ useEffect(() => {
   const fetchProducts = async () => {
     try {
       const query = searchParams.get("q") || "";
-
+          const DBRul = process.env.REACT_APP_DBURL
       const url = query
-        ? `http://localhost:8081/api/v1/product/search?q=${query}`
-        : `http://localhost:8081/api/v1/product/search`;
+        ? `${DBRul}product/search?q=${query}`
+        : `${DBRul}product/search`;
 
       const response = await fetch(url);
       const data = await response.json();

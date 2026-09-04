@@ -1,13 +1,13 @@
 export async function singpApi(formdata) {
     try {
-        const responce = await fetch('http://localhost:8081/api/v1/auth/signup', {
+        const DBURL = process.env.REACT_APP_DBURL
+        const responce = await fetch(`${DBURL}auth/signup`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/x-www-form-urlencoded",
             },
             body: new URLSearchParams(formdata),
         }).then(res => res.json());
-
         return responce;
 
     } catch (error) {

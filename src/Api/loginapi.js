@@ -1,6 +1,9 @@
 export async function Loginapi(loginData) {
     try {
-        const responce = await fetch('http://localhost:8081/api/v1/auth/login', {
+
+
+        const Dburl = process.env.REACT_APP_DBURL
+        const responce = await fetch(`${Dburl}auth/login`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/x-www-form-urlencoded",

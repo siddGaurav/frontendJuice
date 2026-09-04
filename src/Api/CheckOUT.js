@@ -1,6 +1,8 @@
 export async function ApplyCouponApi(order) {
+
+    const DBRul = process.env.REACT_APP_DBURL
     try {
-        const responce = await fetch('http://localhost:8081/api/v1/pay/creater-order', {
+        const responce = await fetch(`${DBRul}pay/creater-order`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/x-www-form-urlencoded",

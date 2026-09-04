@@ -4,7 +4,7 @@ import { CartProvider } from './context/CartContext';
 import { AuthProvider } from './context/AuthContext';
 import Navbar from './components/Navbar/Navbar';
 import Footer from './components/Footer/Footer';
-import PageTransition from './components/PageTransition/PageTransition';
+// import PageTransition from './components/PageTransition/PageTransition';
 import Home from './pages/Home/Home';
 import ProductListing from './pages/ProductListing/ProductListing';
 import ProductDetails from './pages/ProductDetails/ProductDetails';
@@ -20,6 +20,11 @@ import CreateCategory from './admin/category/category';
 import AddProductPage from './admin/product/product';
 import OrderSuccess from './pages/OrderSuccess.js/OrderSuccess';
 import ReviewOrder from './pages/Review/ReviewOrder';
+// import LodingPage from './pages/LodingPage/Lodingpage.js';
+
+
+
+
 
 function App() {
   return (

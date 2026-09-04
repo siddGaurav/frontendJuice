@@ -1,9 +1,9 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
-import { toast, ToastContainer } from 'react-toastify';
-import { useCart } from '../../context/CartContext';
-import anime from 'animejs';
-import './ProductDetails.css';
+import React, { useState, useEffect, useRef } from "react";
+import { useParams, useNavigate } from "react-router-dom";
+import { toast, ToastContainer } from "react-toastify";
+import { useCart } from "../../context/CartContext";
+import anime from "animejs";
+import "./ProductDetails.css";
 
 const ProductDetails = () => {
   const { id } = useParams();
@@ -12,179 +12,409 @@ const ProductDetails = () => {
 
   const [product, setProduct] = useState(null);
   const [quantity, setQuantity] = useState(1);
+  const [adding, setAdding] = useState(false);
 
   const imageRef = useRef(null);
   const infoRef = useRef(null);
   const addButtonRef = useRef(null);
 
-  // ✅ Fetch single product from API
+  const DBRul = process.env.REACT_APP_DBURL;
+
   useEffect(() => {
     const fetchProduct = async () => {
       try {
         const response = await fetch(
-          `http://localhost:8081/api/v1/product/${id}`
+          `${DBRul}product/${id}`
         );
+
         const result = await response.json();
-        // if(result){
-        //  console.log(result,"yehe data")
-        // }
+
         setProduct(result?.data || null);
       } catch (error) {
-        console.error("Error fetching product:", error);
+        console.error(
+          "Error fetching product:",
+          error
+        );
       }
     };
 
-    if (id) fetchProduct();
-  }, [id]);
-
-
-  console.log(product)
-
-  // ✅ Animation
-  useEffect(() => {
-    if (product) {
-      anime({
-        targets: imageRef.current,
-        opacity: [0, 1],
-        scale: [0.9, 1],
-        duration: 800,
-        easing: 'easeOutExpo'
-      });
-
-      anime({
-        targets: infoRef.current,
-        opacity: [0, 1],
-        translateX: [50, 0],
-        duration: 800,
-        delay: 200,
-        easing: 'easeOutExpo'
-      });
+    if (id) {
+      fetchProduct();
     }
+  }, [id, DBRul]);
+
+  useEffect(() => {
+    if (!product) return;
+
+    anime({
+      targets: imageRef.current,
+      opacity: [0, 1],
+      scale: [0.88, 1],
+      translateY: [20, 0],
+      duration: 850,
+      easing: "easeOutExpo",
+    });
+
+    anime({
+      targets: infoRef.current,
+      opacity: [0, 1],
+      translateX: [50, 0],
+      duration: 850,
+      delay: 150,
+      easing: "easeOutExpo",
+    });
   }, [product]);
 
   if (!product) {
-    return <p style={{ textAlign: "center" }}>Loading...</p>;
+    return (
+      <div className="product-loading">
+        <div className="loading-spinner"></div>
+        <p>Loading fresh juice...</p>
+      </div>
+    );
   }
 
- const handleAddToCart = async () => {
-  try {
-   const NotAuth= await addToCart(product, quantity); // 🔥 main fix
-   if(NotAuth.status === "success"){
-     toast.success("Added to cart!");
+  const price = Number(product.product_price) || 0;
 
-    if (addButtonRef.current) {
-      anime({
-        targets: addButtonRef.current,
-        scale: [1, 1.2, 1],
-        duration: 500,
-        easing: 'easeOutElastic(1, .8)'
-      });
-    };
+  const totalPrice = price * quantity;
 
-    
+  const handleAddToCart = async () => {
+    if (adding) return;
 
-   }else{
+    try {
+      setAdding(true);
 
-   }
+      const result = await addToCart(
+        product,
+        quantity
+      );
 
-   
+      if (result?.status === "success") {
+        toast.success("Fresh juice added to cart!");
 
-  } catch (err) {
-    toast.error("Error adding to cart");
-  }
-};
+        if (addButtonRef.current) {
+          anime({
+            targets: addButtonRef.current,
+            scale: [1, 1.08, 0.96, 1],
+            duration: 600,
+            easing: "easeOutElastic(1, .7)",
+          });
+        }
+      } else {
+        toast.error(
+          result?.message ||
+            "Unable to add product to cart"
+        );
+      }
+    } catch (error) {
+      console.error(
+        "Add to cart error:",
+        error
+      );
 
-
-  console.log()
+      toast.error(
+        "Something went wrong. Please try again."
+      );
+    } finally {
+      setAdding(false);
+    }
+  };
 
   return (
     <>
-    <div className="product-details">
-      <div className="details-container">
-        <button onClick={() => navigate(-1)} className="back-button">
-          ← Back
-        </button>
+      <main className="product-details">
 
-        <div className="product-details-content">
+        <div className="details-container">
 
-          <div ref={imageRef} className="product-image-section">
-            <img
-              src={product.product_img}
-              alt={product.product_name}
-              className="details-product-image"
-            />
-          </div>
+          {/* Back */}
 
-          <div ref={infoRef} className="product-info-section">
-            <h1>{product.product_name}</h1>
+          <button
+            onClick={() => navigate(-1)}
+            className="back-button"
+          >
+            <span>←</span>
+            Back to Products
+          </button>
 
-            <p className="details-product-price">
-              ₹{Number(product.product_price).toFixed(2)}
-            </p>
 
-            <p>
-              <strong>Size:</strong> {product.product_size} {product.product_unit}
-            </p>
+          {/* Product */}
 
-            <div className="product-description">
-              <h3>Description</h3>
-              <p>{product.product_desc}</p>
-            </div>
+          <div className="product-details-content">
 
-            <div className="product-benefits">
-              <h3>Health Benefits</h3>
-              <p>{product.product_benifit}</p>
-            </div>
+            {/* =================================
+                IMAGE SECTION
+            ================================= */}
 
-            <div className="quantity-selector">
-              <button
-                onClick={() => setQuantity(q => Math.max(1, q - 1))}
-              >
-                −
-              </button>
-
-              <span style={{ margin: "0 10px" }}>{quantity}</span>
-
-              <button
-                onClick={() => setQuantity(q => q + 1)}
-              >
-                +
-              </button>
-            </div>
-
-            <div style={{ marginTop: "15px" }}>
-              <strong>
-                Total: ₹{(product.product_price * quantity).toFixed(2)}
-              </strong>
-            </div>
-
-            <button
-              ref={addButtonRef}
-              onClick={handleAddToCart}
-              className="add-to-cart-button"
+            <div
+              ref={imageRef}
+              className="product-image-section"
             >
-              Add to Cart
-            </button>
 
+              <div className="product-image-glow"></div>
+
+              <div className="fresh-badge">
+                <span>✦</span>
+                Fresh & Natural
+              </div>
+
+              <div className="product-image-card">
+
+                <img
+                  src={product.product_img}
+                  alt={product.product_name}
+                  className="details-product-image"
+                />
+
+              </div>
+
+              <div className="image-shadow"></div>
+
+            </div>
+
+
+            {/* =================================
+                PRODUCT INFO
+            ================================= */}
+
+            <div
+              ref={infoRef}
+              className="product-info-section"
+            >
+
+              <span className="product-category">
+                PREMIUM JUICE
+              </span>
+
+              <h1>
+                {product.product_name}
+              </h1>
+
+              <div className="product-rating">
+                <span className="stars">
+                  ★★★★★
+                </span>
+
+                <span>
+                  Fresh & Healthy
+                </span>
+              </div>
+
+
+              {/* Price */}
+
+              <div className="details-price-box">
+
+                <span className="price-label">
+                  Price
+                </span>
+
+                <strong className="details-product-price">
+                  ₹{price.toFixed(2)}
+                </strong>
+
+                {product.product_size && (
+                  <span className="price-size">
+                    / {product.product_size}{" "}
+                    {product.product_unit}
+                  </span>
+                )}
+
+              </div>
+
+
+              {/* Size */}
+
+              <div className="product-meta">
+
+                <div className="meta-item">
+
+                  <span className="meta-icon">
+                    🍹
+                  </span>
+
+                  <div>
+                    <small>
+                      SIZE
+                    </small>
+
+                    <strong>
+                      {product.product_size}{" "}
+                      {product.product_unit}
+                    </strong>
+                  </div>
+
+                </div>
+
+
+                <div className="meta-item">
+
+                  <span className="meta-icon">
+                    🌿
+                  </span>
+
+                  <div>
+                    <small>
+                      QUALITY
+                    </small>
+
+                    <strong>
+                      100% Natural
+                    </strong>
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              {/* Description */}
+
+              <div className="product-info-block">
+
+                <h3>
+                  Description
+                </h3>
+
+                <p>
+                  {product.product_desc ||
+                    "Fresh and delicious juice made with quality ingredients."}
+                </p>
+
+              </div>
+
+
+              {/* Benefits */}
+
+              <div className="product-info-block benefits-block">
+
+                <h3>
+                  Health Benefits
+                </h3>
+
+                <p>
+                  {product.product_benifit ||
+                    "A refreshing and healthy choice for your everyday lifestyle."}
+                </p>
+
+              </div>
+
+
+              {/* Quantity */}
+
+              <div className="quantity-section">
+
+                <span>
+                  Quantity
+                </span>
+
+                <div className="quantity-selector">
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setQuantity(
+                        (q) =>
+                          Math.max(1, q - 1)
+                      )
+                    }
+                    disabled={quantity <= 1}
+                  >
+                    −
+                  </button>
+
+                  <strong>
+                    {quantity}
+                  </strong>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setQuantity(
+                        (q) => q + 1
+                      )
+                    }
+                  >
+                    +
+                  </button>
+
+                </div>
+
+              </div>
+
+
+              {/* Total */}
+
+              <div className="product-total">
+
+                <span>
+                  Total
+                </span>
+
+                <strong>
+                  ₹{totalPrice.toFixed(2)}
+                </strong>
+
+              </div>
+
+
+              {/* Add Cart */}
+
+              <button
+                ref={addButtonRef}
+                onClick={handleAddToCart}
+                className="add-to-cart-button"
+                disabled={adding}
+              >
+                <span>
+                  {adding
+                    ? "Adding..."
+                    : "Add to Cart"}
+                </span>
+
+                <span className="cart-arrow">
+                  →
+                </span>
+              </button>
+
+
+              {/* Bottom Info */}
+
+              <div className="product-trust">
+
+                <div>
+                  <span>✓</span>
+                  Fresh Product
+                </div>
+
+                <div>
+                  <span>✓</span>
+                  Secure Order
+                </div>
+
+                <div>
+                  <span>✓</span>
+                  Fast Delivery
+                </div>
+
+              </div>
+
+            </div>
           </div>
         </div>
-      </div>
-    </div>
-    <ToastContainer 
-    
-    
-    position="bottom-right"
-  autoClose={2000}
-  hideProgressBar={false}
-  newestOnTop
-  closeOnClick
-  pauseOnHover
-  theme="colored"
-   
-  toastClassName="custom-toast"
-  />
+      </main>
+
+
+      <ToastContainer
+        position="bottom-right"
+        autoClose={2000}
+        hideProgressBar={false}
+        newestOnTop
+        closeOnClick
+        pauseOnHover
+        theme="colored"
+        toastClassName="custom-toast"
+      />
     </>
-     
   );
 };
 

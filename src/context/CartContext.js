@@ -10,6 +10,7 @@ export const useCart = () => {
   }
   return context;
 };
+    const Dburl = process.env.REACT_APP_DBURL
 
 export const CartProvider = ({ children }) => {
   const navigate = useNavigate();
@@ -19,7 +20,7 @@ export const CartProvider = ({ children }) => {
 
   const fetchCart = async () => {
     try {
-      const response = await fetch("http://localhost:8081/api/v1/cart/", {
+      const response = await fetch(`${Dburl}cart/`, {
         headers: {
           Authorization: `Bearer ${localStorage.getItem("token")}`
         }
@@ -41,7 +42,8 @@ export const CartProvider = ({ children }) => {
   // 🔥 ADD TO CART (NEW)
  const addToCart = async (product, qty = 1) => {
   try {
-    const res = await fetch("http://localhost:8081/api/v1/cart/", {
+
+    const res = await fetch(`${Dburl}cart/`, {
       method: "POST",
       headers: {
         "Content-Type": "application/x-www-form-urlencoded",

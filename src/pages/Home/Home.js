@@ -1,4 +1,10 @@
 import lemonVideo from "../../images/lemon.mp4";
+import {
+  Citrus,
+  Leaf,
+  Truck,
+  HeartPulse
+} from "lucide-react";
 
 import React, { useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -6,11 +12,33 @@ import anime from 'animejs';
 import { useSearchParams } from "react-router-dom";
 
 
+
 // import productsData from '../../data/products.json';
 import './Home.css';
 import { useCart } from "../../context/CartContext";
 
-
+const features = [
+  {
+    icon: Citrus,
+    title: "Fresh Daily",
+    desc: "Made fresh every morning"
+  },
+  {
+    icon: Leaf,
+    title: "100% Natural",
+    desc: "No preservatives or additives"
+  },
+  {
+    icon: Truck,
+    title: "Fast Delivery",
+    desc: "Delivered within 30 minutes"
+  },
+  {
+    icon: HeartPulse,
+    title: "Health Benefits",
+    desc: "Packed with vitamins & nutrients"
+  }
+];
 
 
 
@@ -21,13 +49,13 @@ const Home = () => {
   const heroButtonRef = useRef(null);
   const floatingFruitsRef = useRef([]);
   const featureCardsRef = useRef([]);
-    // const { fetchCart } = useCart();
+  // const { fetchCart } = useCart();
   const testimonialCardsRef = useRef([]);
   const newsletterRef = useRef(null);
   const sliderRef = useRef(null);
   // const {addToCart} = useCart
   const [products, setProducts] = React.useState([]);
-const [searchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
 
 
 
@@ -35,61 +63,67 @@ const [searchParams] = useSearchParams();
 
   const nevigate = useNavigate()
 
-// const fetch = async()=>{
-//   const dada = await fetchCart()
-//   console.log(dada,"kam ho gya ")
-// }
-// useEffect(()=>{
-//   fetch()
-// })
+  // const fetch = async()=>{
+  //   const dada = await fetchCart()
+  //   console.log(dada,"kam ho gya ")
+  // }
+  // useEffect(()=>{
+  //   fetch()
+  // })
 
 
 
-// useEffect(()=>{
-//   const ProductAll = async()=>{
-//     try{
-//       const ProductsData = await fetch('http://localhost:8081/api/v1/product/')
-//       const data = await ProductsData.json();
-//        setProducts(data?.data?.items || []);
+  // useEffect(()=>{
+  //   const ProductAll = async()=>{
+  //     try{
+  //       const ProductsData = await fetch('http://localhost:8081/api/v1/product/')
+  //       const data = await ProductsData.json();
+  //        setProducts(data?.data?.items || []);
 
 
-//     }catch(err){
-//    console.log(err)
-//     }
-//   };
-//   ProductAll()
+  //     }catch(err){
+  //    console.log(err)
+  //     }
+  //   };
+  //   ProductAll()
 
 
-// },[])
+  // },[])
+  const DBRul = process.env.REACT_APP_DBURL
+  const phone = process.env.REACT_APP_PHONE
+  console.log(DBRul, phone, "data nh aarha he")
 
-useEffect(() => {
-  const fetchProducts = async () => {
-    try {
-      const query = searchParams.get("q") || "";
-
-      const response = await fetch(
-        `http://localhost:8081/api/v1/product/search?q=${query}`
-      );
-
-      const data = await response.json();
-      console.log(data,"kam ho gya ")
-
-      setProducts(data?.data?.items || []);
-    } catch (err) {
-      console.error(err);
-    }
-  };
-
-  fetchProducts();
-}, [searchParams]);
+  useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        const query = searchParams.get("q") || "";
 
 
 
 
+        const response = await fetch(
+          `${DBRul}product/search?q=${query}`
+        );
 
-// useEffect(()=>{
-//   const 
-// })
+        const data = await response.json();
+        console.log(data, "kam ho gya ")
+
+        setProducts(data?.data?.items || []);
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+    fetchProducts();
+  }, [searchParams]);
+
+
+
+
+
+  // useEffect(()=>{
+  //   const 
+  // })
 
 
 
@@ -289,10 +323,10 @@ useEffect(() => {
 
 
 
-const click = (id) => {
-  console.log("clicked id:", id);
-  nevigate(`/product/${id}`);
-};
+  const click = (id) => {
+    console.log("clicked id:", id);
+    nevigate(`/product/${id}`);
+  };
   return (
     <div className="home">
 
@@ -350,8 +384,8 @@ const click = (id) => {
         <div ref={sliderRef} className="juice-slider">
           {[...products, ...products].map((product, index) => (
             <div key={index}
-           onClick={() => click(product.id)}
-            className="slider-item">
+              onClick={() => click(product.id)}
+              className="slider-item">
               <img src={product.product_img} alt={product.product} />
               <h3>{product.product_name}</h3>
               <p>₹{product.product_price.toFixed(2)}</p>
@@ -361,31 +395,107 @@ const click = (id) => {
       </section>
 
       {/* Features Section */}
-      <section className="features">
-        <div className="features-container">
-          <h2 className="section-title">Why Choose Us</h2>
-          <div className="features-grid">
-            {[
-              { icon: '🥤', title: 'Fresh Daily', desc: 'Made fresh every morning' },
-              { icon: '🌿', title: '100% Natural', desc: 'No preservatives or additives' },
-              { icon: '🚚', title: 'Fast Delivery', desc: 'Delivered within 30 minutes' },
-              { icon: '💪', title: 'Health Benefits', desc: 'Packed with vitamins & nutrients' }
-            ].map((feature, index) => (
-              <div
-                key={index}
-                ref={el => featureCardsRef.current[index] = el}
-                className="feature-card"
-                onMouseEnter={() => handleFeatureHover(index)}
-              >
-                <div className="feature-icon">{feature.icon}</div>
-                <h3>{feature.title}</h3>
-                <p>{feature.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+    <section className="features">
 
+  <div className="features-container">
+
+    <div className="features-heading">
+
+      <span className="features-subtitle">
+        WHY CHOOSE US
+      </span>
+
+      <h2 className="section-title">
+        Freshness You Can <span>Trust</span>
+      </h2>
+
+      <p>
+        We believe great juice starts with great
+        ingredients. That's why we bring you
+        fresh, natural and delicious juices.
+      </p>
+
+    </div>
+
+
+    <div className="features-grid">
+
+      <div className="feature-card">
+
+        <div className="feature-icon">
+          🍊
+        </div>
+
+        <h3>
+          100% Fresh
+        </h3>
+
+        <p>
+          Fresh fruits and quality ingredients
+          in every bottle.
+        </p>
+
+      </div>
+
+
+      <div className="feature-card">
+
+        <div className="feature-icon">
+          🌿
+        </div>
+
+        <h3>
+          100% Natural
+        </h3>
+
+        <p>
+          No unnecessary additives.
+          Just pure natural goodness.
+        </p>
+
+      </div>
+
+
+      <div className="feature-card">
+
+        <div className="feature-icon">
+          ❤️
+        </div>
+
+        <h3>
+          Made With Care
+        </h3>
+
+        <p>
+          Every bottle is prepared with
+          freshness and care.
+        </p>
+
+      </div>
+
+
+      <div className="feature-card">
+
+        <div className="feature-icon">
+          🚚
+        </div>
+
+        <h3>
+          Fast Delivery
+        </h3>
+
+        <p>
+          Fresh juice delivered quickly
+          right to your doorstep.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
       {/* Testimonials Section */}
       {/* <section className="testimonials">
         <div className="testimonials-container">

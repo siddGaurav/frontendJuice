@@ -30,7 +30,7 @@ const Checkout = () => {
     order_payment_mode: '',
     order_coupon_code: ''
   });
-
+console.log(formData,"yehe address")
   // 🔥 Fetch price on cart change
   useEffect(() => {
     fetchPrice("");

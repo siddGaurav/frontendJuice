@@ -256,4 +256,105 @@ background-color: #225E61;
   .hamburger-btn {
     display: flex;
   }
+
+  
+}
+.juice-logo {
+  position: relative;
+  display: inline-block;
+
+  margin: 0;
+
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+
+  color: #263b25;
+
+  cursor: pointer;
+
+  animation: logoFloat 3s ease-in-out infinite;
+}
+
+/* Juice */
+.juice-logo span {
+  color: #79b82a;
+}
+
+/* Dot */
+.juice-logo b {
+  color: #ff9f1c;
+  font-size: 1.2em;
+
+  display: inline-block;
+
+  animation: dotBounce 1.8s ease-in-out infinite;
+}
+
+/* Shine effect */
+.juice-logo::after {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: -100%;
+
+  width: 45%;
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.8),
+    transparent
+  );
+
+  transform: skewX(-20deg);
+
+  animation: logoShine 3.5s ease-in-out infinite;
+
+  pointer-events: none;
+}
+
+/* Hover */
+.juice-logo:hover {
+  transform: scale(1.05);
+  transition: transform 0.3s ease;
+}
+
+/* Floating */
+@keyframes logoFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+/* Shine */
+@keyframes logoShine {
+  0% {
+    left: -100%;
+  }
+
+  45%,
+  100% {
+    left: 100%;
+  }
+}
+
+/* Dot animation */
+@keyframes dotBounce {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(-5px) scale(1.15);
+  }
 }
