@@ -1,10 +1,3 @@
-import lemonVideo from "../../images/lemon.mp4";
-import {
-  Citrus,
-  Leaf,
-  Truck,
-  HeartPulse
-} from "lucide-react";
 
 import React, { useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -15,30 +8,7 @@ import { useSearchParams } from "react-router-dom";
 
 // import productsData from '../../data/products.json';
 import './Home.css';
-import { useCart } from "../../context/CartContext";
 
-const features = [
-  {
-    icon: Citrus,
-    title: "Fresh Daily",
-    desc: "Made fresh every morning"
-  },
-  {
-    icon: Leaf,
-    title: "100% Natural",
-    desc: "No preservatives or additives"
-  },
-  {
-    icon: Truck,
-    title: "Fast Delivery",
-    desc: "Delivered within 30 minutes"
-  },
-  {
-    icon: HeartPulse,
-    title: "Health Benefits",
-    desc: "Packed with vitamins & nutrients"
-  }
-];
 
 
 
@@ -47,11 +17,8 @@ const Home = () => {
   const heroTitleRef = useRef(null);
   const heroSubtitleRef = useRef(null);
   const heroButtonRef = useRef(null);
-  const floatingFruitsRef = useRef([]);
   const featureCardsRef = useRef([]);
   // const { fetchCart } = useCart();
-  const testimonialCardsRef = useRef([]);
-  const newsletterRef = useRef(null);
   const sliderRef = useRef(null);
   // const {addToCart} = useCart
   const [products, setProducts] = React.useState([]);
@@ -102,7 +69,7 @@ const Home = () => {
 
 
         const response = await fetch(
-          `${DBRul}product/search?q=${query}`
+          `${DBRul?.replace(/\/$/, "")}/product/search?q=${encodeURIComponent(query)}`
         );
 
         const data = await response.json();
@@ -110,12 +77,12 @@ const Home = () => {
 
         setProducts(data?.data?.items || []);
       } catch (err) {
-        console.error(err);
+        console.error("Failed to fetch products:", err);
       }
     };
 
     fetchProducts();
-  }, [searchParams]);
+  }, [searchParams, DBRul]);
 
 
 
@@ -161,31 +128,6 @@ const Home = () => {
     }
   }, []);
 
-  // Floating fruits animation
-  useEffect(() => {
-    floatingFruitsRef.current.forEach((fruit, index) => {
-      if (fruit) {
-        anime({
-          targets: fruit,
-          translateY: [
-            { value: -20, duration: 2000 + index * 200 },
-            { value: 20, duration: 2000 + index * 200 }
-          ],
-          translateX: [
-            { value: -10, duration: 1500 + index * 150 },
-            { value: 10, duration: 1500 + index * 150 }
-          ],
-          rotate: [
-            { value: -5, duration: 1800 + index * 180 },
-            { value: 5, duration: 1800 + index * 180 }
-          ],
-          loop: true,
-          easing: 'easeInOutSine',
-          direction: 'alternate'
-        });
-      }
-    });
-  }, []);
 
   // Scroll-triggered animations for features
   useEffect(() => {
@@ -211,51 +153,7 @@ const Home = () => {
     return () => observer.disconnect();
   }, []);
 
-  // Scroll-triggered animations for testimonials
-  useEffect(() => {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          anime({
-            targets: testimonialCardsRef.current,
-            opacity: [0, 1],
-            translateY: [50, 0],
-            delay: anime.stagger(200),
-            duration: 1000,
-            easing: 'easeOutExpo'
-          });
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.2 });
 
-    const testimonialsSection = document.querySelector('.testimonials');
-    if (testimonialsSection) observer.observe(testimonialsSection);
-
-    return () => observer.disconnect();
-  }, []);
-
-  // Newsletter input animation
-  useEffect(() => {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          anime({
-            targets: newsletterRef.current,
-            opacity: [0, 1],
-            translateY: [30, 0],
-            duration: 800,
-            easing: 'easeOutExpo'
-          });
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.3 });
-
-    if (newsletterRef.current) observer.observe(newsletterRef.current);
-
-    return () => observer.disconnect();
-  }, []);
 
   // Horizontal slider animation
   useEffect(() => {
@@ -300,25 +198,7 @@ const Home = () => {
     });
   };
 
-  // Feature icon pop animation on hover
-  const handleFeatureHover = (index) => {
-    if (featureCardsRef.current[index]) {
-      anime({
-        targets: featureCardsRef.current[index].querySelector('.feature-icon'),
-        scale: [1, 1.2, 1],
-        rotate: [0, 10, -10, 0],
-        duration: 600,
-        easing: 'easeOutElastic(1, .8)'
-      });
-    }
-  };
 
-  const fruits = ['🥭', '🍊', '🍎', '🍉', '🍍', '🍓', '🥝', '🍇'];
-  const testimonials = [
-    { name: 'Sarah Johnson', text: 'The freshest juices I\'ve ever tasted!', rating: 5 },
-    { name: 'Mike Chen', text: 'Amazing quality and fast delivery!', rating: 5 },
-    { name: 'Emma Davis', text: 'My daily dose of vitamins and energy!', rating: 5 }
-  ];
 
 
 
@@ -334,49 +214,38 @@ const Home = () => {
       {/* Hero Section */}
       <section className="hero">
 
-        <video
-          src={lemonVideo}
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="hero-video"
-        ></video>
-        <div className="hero-background">
-          {/* {fruits.map((fruit, index) => (
-            <span
-              key={index}
-              ref={el => floatingFruitsRef.current[index] = el}
-              className="floating-fruit"
-              style={{
-                left: `${10 + index * 12}%`,
-                top: `${20 + (index % 3) * 25}%`,
-                fontSize: `${3 + (index % 3)}rem`
-              }}
-            >
-              {fruit}
-            </span>
-          ))} */}
+ <video
+  src="https://res.cloudinary.com/dsp64fcfy/video/upload/v1789019442/rkdruag3okpoqnu7m3gn.mp4"
+  autoPlay
+  loop
+  muted
+  playsInline
+  className="hero-video"
+></video>
 
+  <div className="hero-background">
+  </div>
 
-        </div>
-        <div className="hero-content">
-          <h1 ref={heroTitleRef} className="hero-title">
-            Fresh Juice Store
-          </h1>
-          <p ref={heroSubtitleRef} className="hero-subtitle">
-            100% Natural, Freshly Squeezed Juices for a Healthy Lifestyle
-          </p>
-          <Link
-            ref={heroButtonRef}
-            to="/products"
-            className="hero-button jelly-btn"
-            onClick={handleButtonClick}
-          >
-            Order Fresh Juice
-          </Link>
-        </div>
-      </section>
+  <div className="hero-content">
+    <h1 ref={heroTitleRef} className="hero-title">
+      Fresh Juice Store
+    </h1>
+
+    <p ref={heroSubtitleRef} className="hero-subtitle">
+      100% Natural, Freshly Squeezed Juices for a Healthy Lifestyle
+    </p>
+
+    <Link
+      ref={heroButtonRef}
+      to="/products"
+      className="hero-button jelly-btn"
+      onClick={handleButtonClick}
+    >
+      Order Fresh Juice
+    </Link>
+  </div>
+
+</section>
 
       {/* Horizontal Juice Slider */}
       <section className="juice-slider-section">
@@ -388,7 +257,7 @@ const Home = () => {
               className="slider-item">
               <img src={product.product_img} alt={product.product} />
               <h3>{product.product_name}</h3>
-              <p>₹{product.product_price.toFixed(2)}</p>
+              <p>₹{Number(product.product_price || 0).toFixed(2)}</p>
             </div>
           ))}
         </div>
@@ -420,7 +289,7 @@ const Home = () => {
 
     <div className="features-grid">
 
-      <div className="feature-card">
+      <div ref={(el) => (featureCardsRef.current[0] = el)} className="feature-card">
 
         <div className="feature-icon">
           🍊
@@ -438,7 +307,7 @@ const Home = () => {
       </div>
 
 
-      <div className="feature-card">
+      <div ref={(el) => (featureCardsRef.current[1] = el)} className="feature-card">
 
         <div className="feature-icon">
           🌿
@@ -456,7 +325,7 @@ const Home = () => {
       </div>
 
 
-      <div className="feature-card">
+      <div ref={(el) => (featureCardsRef.current[2] = el)} className="feature-card">
 
         <div className="feature-icon">
           ❤️
@@ -474,7 +343,7 @@ const Home = () => {
       </div>
 
 
-      <div className="feature-card">
+      <div ref={(el) => (featureCardsRef.current[3] = el)} className="feature-card">
 
         <div className="feature-icon">
           🚚
