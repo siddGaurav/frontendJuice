@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   Minus,
   Plus,
@@ -22,7 +22,7 @@ const Cart = () => {
   // FETCH CART ITEMS
   // =========================================
 
-  const fetchCartItems = async () => {
+  const fetchCartItems = useCallback(async () => {
     try {
       const response = await fetch(`${Dburl}cart/`, {
         method: "GET",
@@ -54,11 +54,11 @@ const Cart = () => {
     } catch (err) {
       console.error("Error fetching cart items:", err);
     }
-  };
+  }, [Dburl]);
 
   useEffect(() => {
     fetchCartItems();
-  }, []);
+  }, [fetchCartItems]);
 
   // =========================================
   // UPDATE QUANTITY

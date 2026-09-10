@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { FaFacebookF, FaInstagram, FaTwitter, FaYoutube, FaPinterestP } from "react-icons/fa";
 
 import anime from 'animejs';
 import './Footer.css';
@@ -218,9 +217,9 @@ const Footer = () => {
                 { icon: '📺', class: 'youtube' },
                 { icon: '📌', class: 'pinterest' }
               ].map((social, index) => (
-                <a
+                <button
                   key={index}
-                  href="#"
+                  type="button"
                   ref={el => socialIconsRef.current[index] = el}
                   className={`social-icon ${social.class}`}
                   aria-label={social.class}
@@ -228,7 +227,7 @@ const Footer = () => {
                   onMouseLeave={() => handleSocialLeave(index)}
                 >
                   <span>{social.icon}</span>
-                </a>
+                </button>
               ))}
             </div>
           </div>

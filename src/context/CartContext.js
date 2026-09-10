@@ -57,7 +57,7 @@ export const CartProvider = ({ children }) => {
 
     const data = await res.json();
     console.log(data)
-    if(data.message == "Invalid or expired token"){
+    if(data.message === "Invalid or expired token"){
       navigate('/login'); 
       console.log("product")
     }

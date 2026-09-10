@@ -45,7 +45,7 @@ useEffect(() => {
   };
 
   fetchProducts();
-}, [searchParams.toString()]);
+}, [searchParams]);
 
   // ✅ Product Card Animation
 useEffect(() => {
@@ -86,7 +86,7 @@ const handleAddToCart = async (product, e) => {
   try {
     // 🔥 context use करो (main fix)
    const data =  await addToCart(product, 1);
- if (data.status == "success") {
+ if (data.status === "success") {
 
 
   toast.success("Product added to cart 🛒");
