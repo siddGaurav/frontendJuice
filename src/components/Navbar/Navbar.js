@@ -8,17 +8,15 @@ import './Navbar.css';
 
 const Navbar = () => {
   const [searchQuery, setSearchQuery] = useState('');
-  const [showSearch, setShowSearch] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
+  const [isScrolled] = useState(false);
   const navigate = useNavigate();
-  const { getCartItemCount, cartItems } = useCart();
+  const { getCartItemCount } = useCart();
   const { isAuthenticated, user, logout } = useAuth();
   const cartItemCount = getCartItemCount();
   const location = useLocation();
-  
+
   const navRef = useRef(null);
-  const menuItemsRef = useRef([]);
   const cartIconRef = useRef(null);
   const prevCartCountRef = useRef(cartItemCount);
 
@@ -103,7 +101,7 @@ useEffect(() => {
   }, 400);
 
   return () => clearTimeout(delay);
-}, [searchQuery, location.pathname]);
+}, [searchQuery, location.pathname, navigate]);
 
   // Animate underline on hover
   const handleLinkHover = (e) => {
@@ -173,21 +171,6 @@ useEffect(() => {
 
   const closeMobileMenu = () => {
     setMobileMenuOpen(false);
-  };
-
-  const toggleSearch = () => {
-    setShowSearch(!showSearch);
-    if (!showSearch) {
-      setTimeout(() => {
-        anime({
-          targets: '.search-input-expanded',
-          width: [0, '100%'],
-          opacity: [0, 1],
-          duration: 500,
-          easing: 'easeOutExpo'
-        });
-      }, 100);
-    }
   };
 
 
